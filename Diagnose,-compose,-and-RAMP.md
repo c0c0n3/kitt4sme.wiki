@@ -37,7 +37,8 @@ We’re going to analyse this workflow first from an abstract computational stan
 
 To come up with an abstract computation model, we’re going to think of the above workflow in terms of transformations (functions) among (finite) sets of things we don’t know precisely in all their details but for which we have some kind of idea of what they are. We’ll visualise this computational model as a directed graph where nodes are sets and an arrow f from A to B is a rule (procedure, process, etc.) to transform each input value in A (f’s domain) into exactly one output value in B (f’s codomain). Notice you can take any path in the graph to combine (function composition) multiple transformations into a larger computation. (Technically, the structure we’re talking about is actually a functor from a small category to the category of finite sets, not just a graph.) Anyway, here’s what our computation graph looks like:
 
-[diagram]
+[[/images/dia-comp-n-ramp/alg-model.png|Algebraic specification]]
+
 
 #### Services and kits
 There’s a set `Svc` of AI services (or modules to use another term) that are available in the KITT4SME platform. A kit is just a set of services so it is an element of the power set `2^Svc = {subsets of Svc}`. (Let’s leave aside the idea of a kit as a service graph for now. ) There’s a one-to-one correspondence between services in `Svc` and singleton kits in `2^Svc`. In fact, you can turn trivially any service `m` into the platform kit `{m}` made up by just that service. And that’s what the function `s` does. (Technically `s` is a “monomorphism”; the graphical notation for a monomorphism is a fish arrow.)
@@ -76,7 +77,7 @@ Here’s a feeble stab at turning the abstract computation model into software.
 * Y (new kit builder component?): step 6, `2^dd` function.
 
 #### Interaction
-[diagram]
+[[/images/dia-comp-n-ramp/interaction-model.png|Software interaction model]]
 
 #### Extensibility
 Here’s how we could add a new service `w`.
